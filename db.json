@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "label": "sss",
+      "description": "sssss",
+      "image": "",
+      "technologies": [],
+      "date": "2026-04-03",
+      "id": "TIi9FcPXn9I"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
