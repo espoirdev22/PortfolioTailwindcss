@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-stone-950">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajouter un projet — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1, .font-serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-stone-950 text-stone-100">
+
+  <div id="header-mount"></div>
+
+  <main class="max-w-3xl mx-auto px-6 py-16">
+
+    <!-- Hero -->
+    <div class="mb-10 text-center">
+      <h1 class="text-5xl font-serif text-white mb-3">
+        Ajouter un <em class="text-amber-400 not-italic">Projet</em>
+      </h1>
+      <p class="text-stone-400">Remplissez le formulaire pour intégrer un nouveau projet à votre portfolio.</p>
+    </div>
+
+    <!-- Card formulaire -->
+    <div class="bg-stone-900 border border-stone-800 rounded-2xl p-8 shadow-xl">
+      <form id="project-form" novalidate>
+
+        <!-- Libellé -->
+        <div class="mb-6">
+          <label for="label" class="block text-sm font-medium text-stone-300 mb-2">
+            Libellé du projet <span class="text-amber-400">*</span>
+          </label>
+          <input type="text" id="label" name="label"
+            placeholder="Ex : Application E-commerce"
+            required
+            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white placeholder-stone-500 text-sm
+                   focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all" />
+        </div>
+
+        <!-- Description -->
+        <div class="mb-6">
+          <label for="description" class="block text-sm font-medium text-stone-300 mb-2">
+            Description <span class="text-amber-400">*</span>
+          </label>
+          <textarea id="description" name="description"
+            placeholder="Décrivez le projet…"
+            rows="4"
+            required
+            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white placeholder-stone-500 text-sm resize-y
+                   focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"></textarea>
+        </div>
+
+        <!-- Image URL -->
+        <div class="mb-6">
+          <label for="image" class="block text-sm font-medium text-stone-300 mb-2">URL de l'image</label>
+          <input type="url" id="image" name="image"
+            placeholder="https://exemple.com/image.jpg"
+            class="w-full bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white placeholder-stone-500 text-sm
+                   focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all" />
+          <img id="image-preview" class="hidden mt-4 w-full max-h-56 object-cover rounded-lg border border-stone-700" alt="Aperçu" />
+        </div>
+
+        <!-- Technologies -->
+        <div class="mb-8">
+          <label class="block text-sm font-medium text-stone-300 mb-2">Technologies utilisées</label>
+          <div class="flex gap-2">
+            <input type="text" id="tech-input"
+              placeholder="Ex : React, Node.js…"
+              class="flex-1 bg-stone-800 border border-stone-700 rounded-lg px-4 py-3 text-white placeholder-stone-500 text-sm
+                     focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all" />
+            <button type="button" onclick="addTech()"
+              class="px-5 py-3 rounded-lg border border-amber-500 text-amber-400 hover:bg-amber-500 hover:text-stone-900 text-sm font-semibold transition-all whitespace-nowrap">
+              + Ajouter
+            </button>
+          </div>
+          <div id="tech-tags" class="flex flex-wrap gap-2 mt-3"></div>
+          <p class="text-xs text-stone-500 mt-2">Tapez une technologie et appuyez sur Entrée ou cliquez « Ajouter ».</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 flex-wrap">
+          <button type="submit" id="submit-btn"
+            class="px-7 py-3 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-stone-900 font-bold rounded-lg text-sm transition-all">
+            ✓ Enregistrer le projet
+          </button>
+          <a href="lister-projets.html"
+            class="px-7 py-3 rounded-lg border border-stone-600 text-stone-300 hover:border-stone-400 hover:text-white text-sm font-medium transition-all text-center">
+            Annuler
+          </a>
+        </div>
+
+        <!-- Success -->
+        <div id="success-msg"
+             class="hidden mt-5 bg-emerald-900/40 border border-emerald-700 text-emerald-300 rounded-lg px-5 py-4 text-sm font-medium">
+          ✓ Projet ajouté avec succès !
+          <a href="lister-projets.html" class="text-amber-400 ml-2 hover:underline">Voir la liste →</a>
+        </div>
+
+        <!-- Error -->
+        <div id="error-msg"
+             class="hidden mt-5 bg-red-900/40 border border-red-700 text-red-300 rounded-lg px-5 py-4 text-sm"></div>
+
+      </form>
+    </div>
+
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="portfolio.js"></script>
+  <script>
+    document.getElementById('header-mount').innerHTML = renderHeader('ajouter-projet.html');
+    document.getElementById('footer-mount').innerHTML = renderFooter();
+
+    let technologies = [];
+
+    function renderTags() {
+      document.getElementById('tech-tags').innerHTML = technologies.map((t, i) => `
+        <span class="inline-flex items-center gap-1 bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-medium px-3 py-1 rounded-full">
+          ${t}
+          <button type="button" onclick="removeTech(${i})"
+            class="ml-1 text-amber-400 hover:text-white font-bold leading-none"
+            aria-label="Supprimer ${t}">×</button>
+        </span>`).join('');
+    }
+
+    function addTech() {
+      const input = document.getElementById('tech-input');
+      const val = input.value.trim();
+      if (val && !technologies.includes(val)) {
+        technologies.push(val);
+        renderTags();
+      }
+      input.value = '';
+      input.focus();
+    }
+
+    function removeTech(index) {
+      technologies.splice(index, 1);
+      renderTags();
+    }
+
+    document.getElementById('tech-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addTech(); }
+    });
+
+    document.getElementById('image').addEventListener('input', function () {
+      const preview = document.getElementById('image-preview');
+      if (this.value) {
+        preview.src = this.value;
+        preview.classList.remove('hidden');
+        preview.onerror = () => preview.classList.add('hidden');
+      } else {
+        preview.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('project-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const label       = document.getElementById('label').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const image       = document.getElementById('image').value.trim();
+      const errMsg      = document.getElementById('error-msg');
+      const submitBtn   = document.getElementById('submit-btn');
+
+      errMsg.classList.add('hidden');
+
+      if (!label || !description) {
+        errMsg.textContent = 'Veuillez remplir au minimum le libellé et la description.';
+        errMsg.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enregistrement…';
+
+      try {
+        await addProject({ label, description, image, technologies: [...technologies] });
+
+        this.reset();
+        technologies = [];
+        renderTags();
+        document.getElementById('image-preview').classList.add('hidden');
+
+        const msg = document.getElementById('success-msg');
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 5000);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch(err) {
+        errMsg.textContent = 'Erreur : impossible de contacter JSON Server. Est-il bien lancé sur le port 3000 ?';
+        errMsg.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✓ Enregistrer le projet';
+      }
+    });
+  </script>
+</body>
+</html>
